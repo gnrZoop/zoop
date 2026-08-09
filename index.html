@@ -3,137 +3,252 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="CgZoop - 3D Design, Web Development & Translation Services">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <title>3D Portfolio - cgzoop</title>
+  <title>CgZoop</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div class="container">
+    <!-- Header -->
     <header>
-  <div class="logo">CgZoop</div>
-  
-  <div class="controls">
-<select id="languageSwitcher" class="language-select">
-  <option value="en" data-flag="us">🇺🇸 English</option>
-  <option value="si" data-flag="lk">🇱🇰 සිංහල</option>
-  <option value="ja" data-flag="jp">🇯🇵 日本語</option>
-</select>
-   <!-- Dark Mode Toggle Button with Font Awesome Icon -->
-<button id="toggleMode">
-  <i id="modeIcon" class="fas fa-moon"></i>
-</button>
-  </div>
-</header>
+      <div class="logo">CgZoop</div>
+      
+      <div class="controls">
+        <div class="language-wrapper">
+          <button id="langToggle" class="lang-toggle">
+            <span id="currentLangFlag">🇺🇸</span>
+            <span id="currentLangLabel">EN</span>
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div id="langDropdown" class="lang-dropdown">
+            <div class="lang-option" data-lang="en">
+              <span class="lang-flag">🇺🇸</span>
+              <span class="lang-name">English</span>
+            </div>
+            <div class="lang-option" data-lang="si">
+              <span class="lang-flag">🇱🇰</span>
+              <span class="lang-name">සිංහල</span>
+            </div>
+            <div class="lang-option" data-lang="ja">
+              <span class="lang-flag">🇯🇵</span>
+              <span class="lang-name">日本語</span>
+            </div>
+          </div>
+        </div>
+        
+        <button id="toggleMode" aria-label="Toggle theme">
+          <i id="modeIcon" class="fas fa-moon"></i>
+        </button>
+      </div>
+    </header>
 
-    <section class="about">
-        <h2 data-key="greeting">Welcome to my 3D Portfolio</h2>
-        <br>
-      <h3 data-key="aboutTitle">About Me</h3>
-      <p data-key="aboutText">
-        I’m a 3D model designer from Sri Lanka skilled in modeling, unwrapping, and texturing using Blender and Illustrator.
-      </p>
-    <div class="software-list">
-  <div class="software-item">
-    <img src="blender.svg" alt="Blender" />
-    <span>Blender 3D</span>
-  </div>
-  <div class="software-item">
-    <img src="illustrator.svg" alt="Illustrator" />
-    <span>Illustrator</span>
-  </div>
-  <div class="software-item">
-    <img src="photoshop.svg" alt="Photoshop" />
-    <span>Photoshop</span>
-  </div>
-  <div class="software-item">
-    <img src="painter.svg" alt="Substance Painter" />
-    <span>Substance Painter</span>
-  </div>
-</div>
+    <!-- Hero Section -->
+    <section class="hero fade-in">
+      <h1 data-key="greeting">Welcome to CgZoop</h1>
+      <p data-key="heroText">3D Design • Web Development • Translation Services</p>
+      <div class="hero-buttons">
+        <a href="#services" class="btn-primary" data-key="viewWork">Explore Services</a>
+        <a href="#contact" class="btn-secondary" data-key="contactMe">Get in Touch</a>
+      </div>
     </section>
 
- <section id="portfolio">
-  <h3 data-key="portfolioTitle">My Work</h3>
-  <div class="portfolio-grid">
-    <!-- Model 1 -->
-    <a href="https://www.artstation.com/artwork/Aqna5e" target="_blank" class="portfolio-item">
-      <img src="image1.jpg" alt="Model 1">
-    </a>
+    <!-- Services Section -->
+    <section id="services" class="fade-in">
+      <h2 data-key="servicesTitle">What I Do</h2>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-header" onclick="toggleService(this.parentElement)">
+            <div class="service-icon">
+              <i class="fas fa-cube"></i>
+            </div>
+            <h3 data-key="service3d">3D Design</h3>
+            <i class="fas fa-chevron-down service-toggle-icon"></i>
+          </div>
+          <div class="service-body">
+            <p data-key="service3dDesc">Professional 3D modeling, texturing, and rendering using Blender, Substance Painter, and other industry-standard tools. Creating high-quality 3D assets for games, films, and product visualization.</p>
+          </div>
+        </div>
+        
+        <div class="service-card">
+          <div class="service-header" onclick="toggleService(this.parentElement)">
+            <div class="service-icon">
+              <i class="fas fa-code"></i>
+            </div>
+            <h3 data-key="serviceWeb">Web Development</h3>
+            <i class="fas fa-chevron-down service-toggle-icon"></i>
+          </div>
+          <div class="service-body">
+            <p data-key="serviceWebDesc">Building responsive websites, web applications, and front-end development using modern technologies like HTML5, CSS3, JavaScript, React, and more. Focus on clean, efficient, and user-friendly designs.</p>
+          </div>
+        </div>
+        
+        <div class="service-card">
+          <div class="service-header" onclick="toggleService(this.parentElement)">
+            <div class="service-icon">
+              <i class="fas fa-language"></i>
+            </div>
+            <h3 data-key="serviceTranslate">Translation</h3>
+            <i class="fas fa-chevron-down service-toggle-icon"></i>
+          </div>
+          <div class="service-body">
+            <p data-key="serviceTranslateDesc">Professional translation services between English, Sinhala, and Japanese languages. Accurate, culturally appropriate translations for documents, websites, and creative content.</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <!-- Model 2 -->
-    <a href="https://www.artstation.com/artwork/aYV810" target="_blank" class="portfolio-item">
-      <img src="image2.jpg" alt="Model 2">
-    </a>
+    <!-- About Section - Collapsible -->
+    <section class="about fade-in">
+      <div class="about-toggle" onclick="toggleAbout()">
+        <h2 data-key="aboutTitle">About Me</h2>
+        <i class="fas fa-chevron-down about-toggle-icon"></i>
+      </div>
+      <div class="about-content" id="aboutContent">
+        <div class="about-text">
+          <p data-key="aboutText">
+            I'm a creative professional from Sri Lanka specializing in 3D design, web development, and translation services. With expertise in Blender, web technologies, and multilingual communication, I bring ideas to life across multiple domains.
+          </p>
+          <div class="tools">
+            <span class="tool-tag">Blender</span>
+            <span class="tool-tag">Illustrator</span>
+            <span class="tool-tag">Photoshop</span>
+            <span class="tool-tag">Substance Painter</span>
+            <span class="tool-tag">HTML/CSS</span>
+            <span class="tool-tag">JavaScript</span>
+            <span class="tool-tag">React</span>
+          </div>
+        </div>
+        <div class="about-stats">
+          <div class="stat-item">
+            <span class="stat-number">5+</span>
+            <span class="stat-label" data-key="statProjects">Projects</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">3</span>
+            <span class="stat-label" data-key="statLanguages">Languages</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">100%</span>
+            <span class="stat-label" data-key="statSatisfaction">Satisfaction</span>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <!-- Model 3 -->
-    <a href="https://www.artstation.com/artwork/18D1xq" target="_blank" class="portfolio-item">
-      <img src="image3.jpg" alt="Model 3">
-    </a>
+    <!-- Featured Work -->
+    <section id="featured" class="fade-in">
+      <h2 data-key="featuredTitle">Featured Work</h2>
+      <div class="featured-grid">
+        <!-- 3D Models -->
+        <div class="featured-item">
+          <div class="featured-icon">
+            <i class="fas fa-cube"></i>
+          </div>
+          <h3>3D Models</h3>
+          <p>View and purchase my 3D models</p>
+          <div class="featured-links">
+            <a href="https://www.artstation.com/cgzoop" target="_blank" class="featured-link artstation-link">
+              <i class="fa-brands fa-artstation"></i> ArtStation
+            </a>
+            <a href="https://www.cgtrader.com/designers/cgzoop" target="_blank" class="featured-link buy-link">
+              <i class="fa-solid fa-cart-shopping"></i> Buy on CgTrader
+            </a>
+          </div>
+        </div>
 
-    <!-- Model 4 -->
-    <a href="https://www.artstation.com/artwork/Dv1g60" target="_blank" class="portfolio-item">
-      <img src="image4.jpg" alt="Model 4">
-    </a>
+        <!-- Web Projects -->
+        <div class="featured-item">
+          <div class="featured-icon">
+            <i class="fas fa-globe"></i>
+          </div>
+          <h3>Web Projects</h3>
+          <p>SSWagry & More</p>
+          <div class="featured-links">
+            <a href="https://gnrzoop.github.io/sswagry/" target="_blank" class="featured-link project-link">
+              <i class="fas fa-external-link-alt"></i> View Project
+            </a>
+          </div>
+        </div>
 
-    <!-- See More -->
-  <!-- ArtStation -->
-  <a href="https://www.artstation.com/cgzoop" target="_blank" class="portfolio-item see-more-btn">
-    <i class="fa-brands fa-artstation"></i>
-    <span data-key="seeMore">See more on ArtStation</span>
-  </a>
+        <!-- YouTube -->
+        <div class="featured-item">
+          <div class="featured-icon">
+            <i class="fa-brands fa-youtube"></i>
+          </div>
+          <h3>YouTube</h3>
+          <p>Watch 3D tutorials & projects</p>
+          <div class="featured-links">
+            <a href="https://www.youtube.com/@cgzoop" target="_blank" class="featured-link youtube-link">
+              <i class="fa-brands fa-youtube"></i> Subscribe
+            </a>
+          </div>
+        </div>
 
-<!-- Watch on YouTube -->
-<a href="https://www.youtube.com/@cgzoop" target="_blank" class="portfolio-item youtube-btn">
-  <i class="fa-brands fa-youtube"></i>
-  <span data-key="youtube">Watch on YouTube</span>
-</a>
+        <!-- Buy 3D Models -->
+        <div class="featured-item">
+          <div class="featured-icon">
+            <i class="fas fa-shopping-cart"></i>
+          </div>
+          <h3>Buy 3D Models</h3>
+          <p>Shop on CgTrader Store</p>
+          <div class="featured-links">
+            <a href="https://www.cgtrader.com/designers/cgzoop" target="_blank" class="featured-link buy-link">
+              <i class="fa-solid fa-cart-shopping"></i> Visit Store
+            </a>
+          </div>
+        </div>
 
-  <!-- CgTrader -->
+        <!-- GitHub -->
+        <div class="featured-item">
+          <div class="featured-icon">
+            <i class="fa-brands fa-github"></i>
+          </div>
+          <h3>GitHub</h3>
+          <p>Open Source Projects</p>
+          <div class="featured-links">
+            <a href="https://github.com/gnrZoop" target="_blank" class="featured-link github-link">
+              <i class="fa-brands fa-github"></i> View Profile
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="fade-in">
+      <h2 data-key="contactTitle">Let's Connect</h2>
+      <p class="contact-subtitle" data-key="contactSubtitle">Feel free to reach out for collaborations or inquiries</p>
+      <div class="contact-icons">
+        <a href="mailto:uwrspk@outlook.com" target="_blank" class="contact-item">
+          <i class="fas fa-envelope"></i>
+          <span>Email</span>
+        </a>
+        <a href="https://wa.me/+94750134750" target="_blank" class="contact-item">
+          <i class="fab fa-whatsapp"></i>
+          <span>WhatsApp</span>
+        </a>
+        <a href="https://t.me/cgzoop" target="_blank" class="contact-item">
+          <i class="fab fa-telegram"></i>
+          <span>Telegram</span>
+        </a>
+        <a href="https://facebook.com/S.prasanna.bt" target="_blank" class="contact-item">
+          <i class="fab fa-facebook"></i>
+          <span>Facebook</span>
+        </a>
+      </div>
+    </section>
   </div>
 
-  <!-- Buy Now Button -->
-  <div class="buy-now-container">
-    <a href="https://www.cgtrader.com/designers/cgzoop" target="_blank" class="buy-now-btn">
-      <i class="fa-solid fa-cart-shopping"></i>
-      <span data-key="buyNow">Buy now on CgTrader</span>
-      <span class="discount-message" data-key="discountNote">
-  Each one is under 5$ !.
-</span>
-    </a>
-  </div>
-</section>
-<br>
-<section id="contact">
-  <h3 data-key="contactTitle">Contact Me</h3>
+  <footer>
+    <p>&copy; <span id="currentYear"></span> CgZoop. All rights reserved.</p>
+    <p class="footer-links">
+      <a href="#services">Services</a> • 
+      <a href="#featured">Work</a> • 
+      <a href="#contact">Contact</a>
+    </p>
+  </footer>
 
-  <div class="contact-icons">
-    <a href="mailto:uwrspk@outlook.com" target="_blank" title="Email">
-      <i class="fa-solid fa-envelope"></i>
-    </a>
-    <a href="https://wa.me/+94767845255" target="_blank" title="WhatsApp">
-      <i class="fa-brands fa-whatsapp"></i>
-    </a>
-    <a href="https://github.com/gnrZoop" target="_blank" title="GitHub">
-      <i class="fa-brands fa-github"></i>
-    </a>
-    <a href="https://www.artstation.com/cgzoop" target="_blank" title="ArtStation">
-      <i class="fa-brands fa-artstation"></i>
-    </a>
-    <a href="https://facebook.com/S.prasanna.bt" target="_blank" title="Facebook">
-      <i class="fa-brands fa-facebook"></i>
-    </a>
-    <a href="https://www.cgtrader.com/designers/cgzoop" target="_blank" title="CgTrader">
-      <i class="fa-solid fa-cart-shopping"></i>
-    </a>
-    <a href="https://www.youtube.com/@cgzoop" target="_blank" title="YouTube">
-      <i class="fa-brands fa-youtube"></i>
-    </a>
-  </div>
-</section>
-  </div>
-<footer class="footer">
-  <p>&copy; <span id="currentYear"></span> CgZoop. All rights reserved.</p>
-</footer>
   <script src="script.js"></script>
 </body>
 </html>
