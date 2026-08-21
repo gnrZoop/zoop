@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>වීඩියෝ ප්ලේයරය</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #111;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .video-wrapper {
+            width: 100%;
+            height: 60vh;
+            height: 60dvh;
+            background: #000;
+            position: relative;
+            overflow: hidden;
+        }
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+        /* 🟢 මොබයිල් පාලන කුඩා කිරීමට */
+        iframe {
+            transform: scale(0.85);
+            transform-origin: center center;
+            width: 117.65%;  /* scale එකට ප්‍රතිවිරුද්ධව */
+            height: 117.65%;
+            margin-left: -8.8%;
+            margin-top: -8.8%;
+        }
+        /* iPhone Safari සඳහා */
+        @supports (-webkit-touch-callout: none) {
+            .video-wrapper {
+                height: 60dvh;
+            }
+        }
+        /* ඉතා කුඩා තිර සඳහා */
+        @media (max-width: 420px) {
+            iframe {
+                transform: scale(0.75);
+                width: 133.33%;
+                height: 133.33%;
+                margin-left: -16.66%;
+                margin-top: -16.66%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="video-wrapper">
+        <iframe 
+            src="https://drive.google.com/file/d/1CDfrn9tLNDGfZimLjr9QHcMBPQRi99IB/preview" 
+            allow="autoplay; fullscreen; encrypted-media"
+            allowfullscreen>
+        </iframe>
+    </div>
+
+</body>
+</html>
