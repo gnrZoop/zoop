@@ -2,27 +2,892 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <meta name="description" content="CgZoop - 3D Design, Web Development & Translation Services">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <title>CgZoop</title>
-  <link rel="stylesheet" href="style.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CgZoop - 3D Design, Web Development, Translation Services & Japanese Learning Resources" />
+  <title>CgZoop — 3D Design, Web & Translation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-soft: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --accent: #0f766e;
+      --accent-hover: #0d5e58;
+      --accent-soft: rgba(15, 118, 110, 0.1);
+      --accent-agri: #15803d;
+      --accent-agri-soft: rgba(21, 128, 61, 0.1);
+      --header-bg: rgba(255, 255, 255, 0.85);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 12px 32px -12px rgba(15, 23, 42, 0.12);
+      --shadow-lg: 0 22px 48px -16px rgba(15, 23, 42, 0.16);
+      --radius: 18px;
+    }
+
+    body.dark {
+      --bg: #0a0f1d;
+      --bg-card: #111827;
+      --bg-soft: #1e293b;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #1f2937;
+      --accent: #2dd4bf;
+      --accent-hover: #14b8a6;
+      --accent-soft: rgba(45, 212, 191, 0.13);
+      --accent-agri: #4ade80;
+      --accent-agri-soft: rgba(74, 222, 128, 0.13);
+      --header-bg: rgba(10, 15, 29, 0.86);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 12px 32px -12px rgba(0, 0, 0, 0.55);
+      --shadow-lg: 0 22px 48px -16px rgba(0, 0, 0, 0.7);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', 'Noto Sans Sinhala', 'Noto Sans JP', system-ui, -apple-system, sans-serif;
+      line-height: 1.65;
+      transition: background 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    /* Ambient Background Glow */
+    .page-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(650px circle at 12% 8%, rgba(15, 118, 110, 0.1), transparent 55%),
+        radial-gradient(580px circle at 88% 12%, rgba(56, 189, 248, 0.09), transparent 55%);
+    }
+    body.dark .page-glow {
+      background:
+        radial-gradient(650px circle at 12% 8%, rgba(45, 212, 191, 0.1), transparent 55%),
+        radial-gradient(580px circle at 88% 12%, rgba(56, 189, 248, 0.08), transparent 55%);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Sticky Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--header-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+    .logo-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0d3b4e 0%, #0f766e 100%);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.28);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .nav-link {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 7px 11px;
+      border-radius: 9px;
+      transition: color 0.15s, background 0.15s;
+      white-space: nowrap;
+    }
+    .nav-link:hover {
+      color: var(--text);
+      background: var(--bg-soft);
+    }
+    @media (max-width: 780px) {
+      .nav-links {
+        display: none;
+      }
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Language Dropdown */
+    .language-wrapper {
+      position: relative;
+    }
+    .lang-toggle {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .lang-toggle:hover {
+      border-color: var(--accent);
+      background: var(--bg-soft);
+    }
+    .lang-dropdown {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      min-width: 152px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px;
+      box-shadow: var(--shadow-lg);
+      display: none;
+      z-index: 150;
+    }
+    .lang-dropdown.open {
+      display: block;
+    }
+    .lang-option {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 11px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+      transition: background 0.12s;
+    }
+    .lang-option:hover {
+      background: var(--bg-soft);
+    }
+    .lang-option.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    #toggleMode {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s, transform 0.1s;
+    }
+    #toggleMode:hover {
+      border-color: var(--accent);
+      background: var(--bg-soft);
+    }
+    #toggleMode:active {
+      transform: scale(0.95);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 78px 0 56px 0;
+      text-align: center;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .hero-eyebrow .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .hero h1 {
+      margin: 0 auto 14px auto;
+      font-size: clamp(34px, 6vw, 56px);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+      max-width: 780px;
+      background: linear-gradient(135deg, var(--text) 20%, #0f766e 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    body.dark .hero h1 {
+      background: linear-gradient(135deg, #f8fafc 20%, #2dd4bf 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero p {
+      margin: 0 auto 30px auto;
+      font-size: clamp(16px, 2.2vw, 19px);
+      color: var(--text-muted);
+      max-width: 620px;
+      font-weight: 500;
+    }
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+    .btn-primary, .btn-secondary {
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 13px 24px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s, background 0.15s;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #0d3b4e 0%, #0f766e 100%);
+      color: #ffffff;
+      box-shadow: 0 10px 24px -8px rgba(15, 118, 110, 0.48);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px -8px rgba(15, 118, 110, 0.58);
+    }
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      background: var(--bg-soft);
+    }
+
+    /* Section Headings */
+    section {
+      padding: 46px 0;
+      scroll-margin-top: 74px;
+    }
+    .section-head {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .section-head h2 {
+      margin: 0 0 8px 0;
+      font-size: clamp(24px, 4vw, 32px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .section-head p {
+      margin: 0 auto;
+      max-width: 600px;
+      font-size: 15px;
+      color: var(--text-muted);
+    }
+
+    /* Services Collapsible Cards */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 820px) {
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .service-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+    }
+    .service-card:hover {
+      border-color: var(--accent);
+      box-shadow: var(--shadow-md);
+    }
+    .service-header {
+      width: 100%;
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: inherit;
+      font-family: inherit;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .service-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .service-header h3 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      flex: 1;
+    }
+    .service-toggle-icon {
+      color: var(--text-muted);
+      font-size: 13px;
+      transition: transform 0.22s ease;
+    }
+    .service-card.active .service-toggle-icon {
+      transform: rotate(180deg);
+    }
+    .service-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.28s ease;
+    }
+    .service-card.active .service-body {
+      max-height: 360px;
+    }
+    .service-body p {
+      margin: 0;
+      padding: 0 20px 20px 20px;
+      font-size: 14.5px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+
+    /* Japanese Learning Section (New Highlighted Subsection) */
+    .jp-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+    @media (max-width: 600px) {
+      .jp-panel {
+        padding: 22px 18px;
+      }
+    }
+    .jp-panel::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #0d3b4e, #0f766e, #15803d);
+    }
+    .jp-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .jp-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 22px;
+    }
+    @media (max-width: 720px) {
+      .jp-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .ssw-card {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .ssw-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+    .ssw-card.acc:hover {
+      border-color: var(--accent);
+    }
+    .ssw-card.agri:hover {
+      border-color: var(--accent-agri);
+    }
+    .ssw-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .ssw-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+    .ssw-card.acc .ssw-icon {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .ssw-card.agri .ssw-icon {
+      background: var(--accent-agri-soft);
+      color: var(--accent-agri);
+    }
+    .ssw-tag {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+    .ssw-card h3 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .ssw-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-muted);
+      flex: 1;
+      line-height: 1.65;
+    }
+    .ssw-btn {
+      text-decoration: none;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.12s, filter 0.15s;
+    }
+    .ssw-btn:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+    .ssw-card.acc .ssw-btn {
+      background: linear-gradient(135deg, #0d3b4e, #0f766e);
+    }
+    .ssw-card.agri .ssw-btn {
+      background: linear-gradient(135deg, #14532d, #15803d);
+    }
+
+    /* About Section */
+    .about-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+    .about-toggle {
+      width: 100%;
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: inherit;
+      font-family: inherit;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+    .about-toggle h2 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+    }
+    .about-toggle-icon {
+      color: var(--text-muted);
+      transition: transform 0.25s ease;
+    }
+    .about-card.open .about-toggle-icon {
+      transform: rotate(180deg);
+    }
+    .about-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease;
+    }
+    .about-card.open .about-content {
+      max-height: 600px;
+    }
+    .about-inner {
+      padding: 0 24px 24px 24px;
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    @media (max-width: 720px) {
+      .about-inner {
+        grid-template-columns: 1fr;
+      }
+    }
+    .about-text p {
+      margin: 0 0 14px 0;
+      font-size: 15px;
+      color: var(--text-muted);
+    }
+    .tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tool-tag {
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .stat-item {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 10px;
+      text-align: center;
+    }
+    .stat-number {
+      display: block;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.2;
+    }
+    .stat-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Featured Work */
+    .featured-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 900px) {
+      .featured-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 520px) {
+      .featured-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .featured-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
+    }
+    .featured-item:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--accent);
+    }
+    .featured-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+    }
+    .featured-item h3 {
+      margin: 2px 0 0 0;
+      font-size: 17px;
+      font-weight: 800;
+    }
+    .featured-item p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      flex: 1;
+    }
+    .featured-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .featured-link {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 12px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      background: var(--bg-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .featured-link:hover {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+    body.dark .featured-link:hover {
+      color: #042f2e;
+    }
+    .featured-link.youtube-link:hover {
+      background: #dc2626;
+      border-color: #dc2626;
+      color: #ffffff;
+    }
+    .featured-link.github-link:hover {
+      background: #1e293b;
+      border-color: #334155;
+      color: #ffffff;
+    }
+    .featured-link.buy-link:hover {
+      background: #0f766e;
+      border-color: #0f766e;
+      color: #ffffff;
+    }
+
+    /* Contact */
+    .contact-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 36px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .contact-icons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 22px;
+    }
+    .contact-item {
+      text-decoration: none;
+      color: var(--text);
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      transition: transform 0.15s, background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .contact-item i {
+      font-size: 17px;
+      color: var(--accent);
+      transition: color 0.15s;
+    }
+    .contact-item:hover {
+      transform: translateY(-2px);
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .contact-item:hover i {
+      color: #ffffff;
+    }
+    body.dark .contact-item:hover,
+    body.dark .contact-item:hover i {
+      color: #042f2e;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 40px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-card);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13.5px;
+    }
+    footer p {
+      margin: 4px 0;
+    }
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 600;
+      margin: 0 6px;
+    }
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Subtle Fade-in */
+    .fade-in {
+      animation: fadeUp 0.5s ease both;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
 </head>
 <body>
-  <div class="container">
-    <!-- Header -->
-    <header>
-      <div class="logo">CgZoop</div>
-      
+  <div class="page-glow" aria-hidden="true"></div>
+
+  <!-- Sticky Header -->
+  <header>
+    <div class="header-inner">
+      <a href="#top" class="logo">
+        <span class="logo-badge"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></span>
+        <span>CgZoop</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#services" class="nav-link" data-key="navServices">Services</a>
+        <a href="#japanese-learning" class="nav-link" data-key="navJapanese">Japanese Learning</a>
+        <a href="#featured" class="nav-link" data-key="navWork">Work</a>
+        <a href="#contact" class="nav-link" data-key="navContact">Contact</a>
+      </nav>
+
       <div class="controls">
         <div class="language-wrapper">
-          <button id="langToggle" class="lang-toggle">
+          <button type="button" id="langToggle" class="lang-toggle" aria-expanded="false" aria-haspopup="listbox">
             <span id="currentLangFlag">🇺🇸</span>
             <span id="currentLangLabel">EN</span>
-            <i class="fas fa-chevron-down"></i>
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
-          <div id="langDropdown" class="lang-dropdown">
-            <div class="lang-option" data-lang="en">
+          <div id="langDropdown" class="lang-dropdown" role="listbox">
+            <div class="lang-option active" data-lang="en">
               <span class="lang-flag">🇺🇸</span>
               <span class="lang-name">English</span>
             </div>
@@ -36,61 +901,73 @@
             </div>
           </div>
         </div>
-        
-        <button id="toggleMode" aria-label="Toggle theme">
-          <i id="modeIcon" class="fas fa-moon"></i>
+
+        <button type="button" id="toggleMode" aria-label="Toggle theme" title="Toggle Light/Dark Mode">
+          <svg id="iconMoon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg id="iconSun" style="display:none;" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
         </button>
       </div>
-    </header>
+    </div>
+  </header>
 
+  <main class="container" id="top">
     <!-- Hero Section -->
     <section class="hero fade-in">
+      <div class="hero-eyebrow">
+        <span class="dot"></span>
+        <span data-key="heroBadge">3D • Web • Translation • Japanese Learning</span>
+      </div>
       <h1 data-key="greeting">Welcome to CgZoop</h1>
       <p data-key="heroText">3D Design • Web Development • Translation Services</p>
       <div class="hero-buttons">
-        <a href="#services" class="btn-primary" data-key="viewWork">Explore Services</a>
-        <a href="#contact" class="btn-secondary" data-key="contactMe">Get in Touch</a>
+        <a href="#services" class="btn-primary">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+          <span data-key="viewWork">Explore Services</span>
+        </a>
+        <a href="#japanese-learning" class="btn-secondary">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+          <span data-key="btnJapanese">Japanese Learning</span>
+        </a>
+        <a href="#contact" class="btn-secondary">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          <span data-key="contactMe">Get in Touch</span>
+        </a>
       </div>
     </section>
 
     <!-- Services Section -->
     <section id="services" class="fade-in">
-      <h2 data-key="servicesTitle">What I Do</h2>
+      <div class="section-head">
+        <h2 data-key="servicesTitle">What I Do</h2>
+      </div>
       <div class="services-grid">
-        <div class="service-card">
-          <div class="service-header" onclick="toggleService(this.parentElement)">
-            <div class="service-icon">
-              <i class="fas fa-cube"></i>
-            </div>
+        <div class="service-card active">
+          <button type="button" class="service-header" aria-expanded="true">
+            <div class="service-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></div>
             <h3 data-key="service3d">3D Design</h3>
-            <i class="fas fa-chevron-down service-toggle-icon"></i>
-          </div>
+            <svg class="service-toggle-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
           <div class="service-body">
             <p data-key="service3dDesc">Professional 3D modeling, texturing, and rendering using Blender, Substance Painter, and other industry-standard tools. Creating high-quality 3D assets for games, films, and product visualization.</p>
           </div>
         </div>
-        
-        <div class="service-card">
-          <div class="service-header" onclick="toggleService(this.parentElement)">
-            <div class="service-icon">
-              <i class="fas fa-code"></i>
-            </div>
+
+        <div class="service-card active">
+          <button type="button" class="service-header" aria-expanded="true">
+            <div class="service-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
             <h3 data-key="serviceWeb">Web Development</h3>
-            <i class="fas fa-chevron-down service-toggle-icon"></i>
-          </div>
+            <svg class="service-toggle-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
           <div class="service-body">
             <p data-key="serviceWebDesc">Building responsive websites, web applications, and front-end development using modern technologies like HTML5, CSS3, JavaScript, React, and more. Focus on clean, efficient, and user-friendly designs.</p>
           </div>
         </div>
-        
-        <div class="service-card">
-          <div class="service-header" onclick="toggleService(this.parentElement)">
-            <div class="service-icon">
-              <i class="fas fa-language"></i>
-            </div>
+
+        <div class="service-card active">
+          <button type="button" class="service-header" aria-expanded="true">
+            <div class="service-icon"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg></div>
             <h3 data-key="serviceTranslate">Translation</h3>
-            <i class="fas fa-chevron-down service-toggle-icon"></i>
-          </div>
+            <svg class="service-toggle-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
           <div class="service-body">
             <p data-key="serviceTranslateDesc">Professional translation services from English to Sinhala and Japanese to Sinhala. Specializing in translating open source applications, websites, and documentation with a focus on accuracy and cultural appropriateness. Making software accessible to the Sinhala-speaking community through quality translations.</p>
           </div>
@@ -98,39 +975,84 @@
       </div>
     </section>
 
-    <!-- About Section - Collapsible -->
-    <section class="about fade-in">
-      <div class="about-toggle" onclick="toggleAbout()">
-        <h2 data-key="aboutTitle">About Me</h2>
-        <i class="fas fa-chevron-down about-toggle-icon"></i>
-      </div>
-      <div class="about-content" id="aboutContent">
-        <div class="about-text">
-          <p data-key="aboutText">
-            I'm a creative professional from Sri Lanka specializing in 3D design, web development, and translation services. With expertise in Blender, web technologies, and multilingual communication, I bring ideas to life across multiple domains.
-          </p>
-          <div class="tools">
-            <span class="tool-tag">Blender</span>
-            <span class="tool-tag">Illustrator</span>
-            <span class="tool-tag">Photoshop</span>
-            <span class="tool-tag">Substance Painter</span>
-            <span class="tool-tag">HTML/CSS</span>
-            <span class="tool-tag">JavaScript</span>
-            <span class="tool-tag">React</span>
-          </div>
+    <!-- Japanese Learning Section -->
+    <section id="japanese-learning" class="fade-in">
+      <div class="jp-panel">
+        <div class="section-head" style="margin-bottom: 0;">
+          <span class="jp-badge"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg> <span data-key="jpBadge">日本語学習 • SSW Resources</span></span>
+          <h2 data-key="jpTitle">Japanese Learning</h2>
+          <p data-key="jpSubtitle">Free bilingual Japanese–Sinhala study websites for Specified Skilled Worker (SSW) exams.</p>
         </div>
-        <div class="about-stats">
-          <div class="stat-item">
-            <span class="stat-number">27+</span>
-            <span class="stat-label" data-key="statProjects">Projects</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-number">3</span>
-            <span class="stat-label" data-key="statLanguages">Languages</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-number">100%</span>
-            <span class="stat-label" data-key="statSatisfaction">Satisfaction</span>
+
+        <div class="jp-grid">
+          <!-- SSW Agri Button Card -->
+          <article class="ssw-card agri">
+            <div class="ssw-top">
+              <div class="ssw-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></div>
+              <span class="ssw-tag">特定技能1号・農業</span>
+            </div>
+            <h3>SSW Agri</h3>
+            <p data-key="sswAgriDesc">Study materials and Sinhala–Japanese notes for the Specified Skilled Worker (SSW) Agriculture exam.</p>
+            <a href="https://gnrzoop.github.io/sswagry/" target="_blank" rel="noopener noreferrer" class="ssw-btn">
+              <span data-key="openAgri">Open SSW Agri</span>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </article>
+
+          <!-- SSW Accommodations Button Card -->
+          <article class="ssw-card acc">
+            <div class="ssw-top">
+              <div class="ssw-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-4h6v4"/></svg></div>
+              <span class="ssw-tag">特定技能1号・宿泊</span>
+            </div>
+            <h3>SSW Accommodations</h3>
+            <p data-key="sswAccDesc">Complete Sinhala–Japanese textbook and exam notes for the SSW Accommodations & Hospitality sector.</p>
+            <a href="https://gnrzoop.github.io/SSW-Accomodations-/" target="_blank" rel="noopener noreferrer" class="ssw-btn">
+              <span data-key="openAcc">Open SSW Accommodations</span>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section (Collapsible) -->
+    <section id="about" class="fade-in">
+      <div class="about-card open" id="aboutCard">
+        <button type="button" class="about-toggle" id="aboutToggleBtn" aria-expanded="true">
+          <h2 data-key="aboutTitle">About Me</h2>
+          <svg class="about-toggle-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="about-content" id="aboutContent">
+          <div class="about-inner">
+            <div class="about-text">
+              <p data-key="aboutText">
+                I'm a creative professional from Sri Lanka specializing in 3D design, web development, and translation services. With expertise in Blender, web technologies, and multilingual communication, I bring ideas to life across multiple domains.
+              </p>
+              <div class="tools">
+                <span class="tool-tag">Blender</span>
+                <span class="tool-tag">Illustrator</span>
+                <span class="tool-tag">Photoshop</span>
+                <span class="tool-tag">Substance Painter</span>
+                <span class="tool-tag">HTML/CSS</span>
+                <span class="tool-tag">JavaScript</span>
+                <span class="tool-tag">React</span>
+              </div>
+            </div>
+            <div class="about-stats">
+              <div class="stat-item">
+                <span class="stat-number">27+</span>
+                <span class="stat-label" data-key="statProjects">Projects</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">3</span>
+                <span class="stat-label" data-key="statLanguages">Languages</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">100%</span>
+                <span class="stat-label" data-key="statSatisfaction">Satisfaction</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -138,20 +1060,20 @@
 
     <!-- Featured Work -->
     <section id="featured" class="fade-in">
-      <h2 data-key="featuredTitle">Featured Work</h2>
+      <div class="section-head">
+        <h2 data-key="featuredTitle">Featured Work</h2>
+      </div>
       <div class="featured-grid">
         <!-- 3D Models -->
         <div class="featured-item">
-          <div class="featured-icon">
-            <i class="fas fa-cube"></i>
-          </div>
-          <h3>3D Models</h3>
-          <p>View and purchase my 3D models</p>
+          <div class="featured-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
+          <h3 data-key="fw3dTitle">3D Models</h3>
+          <p data-key="fw3dDesc">View and purchase my 3D models</p>
           <div class="featured-links">
-            <a href="https://www.artstation.com/cgzoop" target="_blank" class="featured-link artstation-link">
+            <a href="https://www.artstation.com/cgzoop" target="_blank" rel="noopener noreferrer" class="featured-link artstation-link">
               <i class="fa-brands fa-artstation"></i> ArtStation
             </a>
-            <a href="https://www.cgtrader.com/designers/cgzoop" target="_blank" class="featured-link buy-link">
+            <a href="https://www.cgtrader.com/designers/cgzoop" target="_blank" rel="noopener noreferrer" class="featured-link buy-link">
               <i class="fa-solid fa-cart-shopping"></i> Buy on CgTrader
             </a>
           </div>
@@ -159,27 +1081,26 @@
 
         <!-- Web Projects -->
         <div class="featured-item">
-          <div class="featured-icon">
-            <i class="fas fa-globe"></i>
-          </div>
-          <h3>Web Projects</h3>
-          <p>SSWagry & More</p>
+          <div class="featured-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+          <h3 data-key="fwWebTitle">Web Projects</h3>
+          <p data-key="fwWebDesc">SSW Agri, SSW Accommodations & More</p>
           <div class="featured-links">
-            <a href="https://gnrzoop.github.io/sswagry/" target="_blank" class="featured-link project-link">
-              <i class="fas fa-external-link-alt"></i> View Project
+            <a href="https://gnrzoop.github.io/sswagry/" target="_blank" rel="noopener noreferrer" class="featured-link project-link">
+              <i class="fas fa-seedling"></i> SSW Agri
+            </a>
+            <a href="https://gnrzoop.github.io/SSW-Accomodations-/" target="_blank" rel="noopener noreferrer" class="featured-link project-link">
+              <i class="fas fa-hotel"></i> SSW Accommodations
             </a>
           </div>
         </div>
 
         <!-- YouTube -->
         <div class="featured-item">
-          <div class="featured-icon">
-            <i class="fa-brands fa-youtube"></i>
-          </div>
+          <div class="featured-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
           <h3>YouTube</h3>
-          <p>Watch 3D tutorials & projects</p>
+          <p data-key="fwYtDesc">Watch 3D tutorials & projects</p>
           <div class="featured-links">
-            <a href="https://www.youtube.com/@cgzoop" target="_blank" class="featured-link youtube-link">
+            <a href="https://www.youtube.com/@cgzoop" target="_blank" rel="noopener noreferrer" class="featured-link youtube-link">
               <i class="fa-brands fa-youtube"></i> Subscribe
             </a>
           </div>
@@ -187,13 +1108,11 @@
 
         <!-- GitHub -->
         <div class="featured-item">
-          <div class="featured-icon">
-            <i class="fa-brands fa-github"></i>
-          </div>
+          <div class="featured-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></div>
           <h3>GitHub</h3>
-          <p>Open Source Projects</p>
+          <p data-key="fwGhDesc">Open Source Projects</p>
           <div class="featured-links">
-            <a href="https://github.com/gnrZoop" target="_blank" class="featured-link github-link">
+            <a href="https://github.com/gnrZoop" target="_blank" rel="noopener noreferrer" class="featured-link github-link">
               <i class="fa-brands fa-github"></i> View Profile
             </a>
           </div>
@@ -203,38 +1122,270 @@
 
     <!-- Contact Section -->
     <section id="contact" class="fade-in">
-      <h2 data-key="contactTitle">Let's Connect</h2>
-      <p class="contact-subtitle" data-key="contactSubtitle">Feel free to reach out for collaborations or inquiries</p>
-      <div class="contact-icons">
-        <a href="mailto:uwrspk@outlook.com" target="_blank" class="contact-item">
-          <i class="fas fa-envelope"></i>
-          <span>Email</span>
-        </a>
-        <a href="https://wa.me/+94750134750" target="_blank" class="contact-item">
-          <i class="fab fa-whatsapp"></i>
-          <span>WhatsApp</span>
-        </a>
-        <a href="https://t.me/cgzoop" target="_blank" class="contact-item">
-          <i class="fab fa-telegram"></i>
-          <span>Telegram</span>
-        </a>
-        <a href="https://facebook.com/S.prasanna.bt" target="_blank" class="contact-item">
-          <i class="fab fa-facebook"></i>
-          <span>Facebook</span>
-        </a>
+      <div class="contact-card">
+        <h2 style="margin:0 0 8px 0;font-size:clamp(24px,4vw,30px);font-weight:800;" data-key="contactTitle">Let's Connect</h2>
+        <p style="margin:0;color:var(--text-muted);font-size:15px;" data-key="contactSubtitle">Feel free to reach out for collaborations or inquiries</p>
+        <div class="contact-icons">
+          <a href="mailto:uwrspk@outlook.com" class="contact-item">
+            <i class="fas fa-envelope"></i>
+            <span>Email</span>
+          </a>
+          <a href="https://wa.me/+94750134750" target="_blank" rel="noopener noreferrer" class="contact-item">
+            <i class="fab fa-whatsapp"></i>
+            <span>WhatsApp</span>
+          </a>
+          <a href="https://t.me/cgzoop" target="_blank" rel="noopener noreferrer" class="contact-item">
+            <i class="fab fa-telegram"></i>
+            <span>Telegram</span>
+          </a>
+          <a href="https://facebook.com/S.prasanna.bt" target="_blank" rel="noopener noreferrer" class="contact-item">
+            <i class="fab fa-facebook"></i>
+            <span>Facebook</span>
+          </a>
+        </div>
       </div>
     </section>
-  </div>
+  </main>
 
   <footer>
-    <p>&copy; <span id="currentYear"></span> CgZoop. All rights reserved.</p>
+    <p>&copy; <span id="currentYear">2026</span> <strong>CgZoop</strong>. All rights reserved.</p>
     <p class="footer-links">
-      <a href="#services">Services</a> • 
-      <a href="#featured">Work</a> • 
-      <a href="#contact">Contact</a>
+      <a href="#services" data-key="navServices">Services</a> •
+      <a href="#japanese-learning" data-key="navJapanese">Japanese Learning</a> •
+      <a href="#featured" data-key="navWork">Work</a> •
+      <a href="#contact" data-key="navContact">Contact</a>
     </p>
   </footer>
 
-  <script src="script.js"></script>
+  <script>
+    (function () {
+      const translations = {
+        en: {
+          flag: "🇺🇸",
+          label: "EN",
+          navServices: "Services",
+          navJapanese: "Japanese Learning",
+          navWork: "Work",
+          navContact: "Contact",
+          heroBadge: "3D • Web • Translation • Japanese Learning",
+          greeting: "Welcome to CgZoop",
+          heroText: "3D Design • Web Development • Translation Services",
+          viewWork: "Explore Services",
+          btnJapanese: "Japanese Learning",
+          contactMe: "Get in Touch",
+          servicesTitle: "What I Do",
+          service3d: "3D Design",
+          service3dDesc: "Professional 3D modeling, texturing, and rendering using Blender, Substance Painter, and other industry-standard tools. Creating high-quality 3D assets for games, films, and product visualization.",
+          serviceWeb: "Web Development",
+          serviceWebDesc: "Building responsive websites, web applications, and front-end development using modern technologies like HTML5, CSS3, JavaScript, React, and more. Focus on clean, efficient, and user-friendly designs.",
+          serviceTranslate: "Translation",
+          serviceTranslateDesc: "Professional translation services from English to Sinhala and Japanese to Sinhala. Specializing in translating open source applications, websites, and documentation with a focus on accuracy and cultural appropriateness. Making software accessible to the Sinhala-speaking community through quality translations.",
+          jpBadge: "日本語学習 • SSW Resources",
+          jpTitle: "Japanese Learning",
+          jpSubtitle: "Free bilingual Japanese–Sinhala study websites for Specified Skilled Worker (SSW) exams.",
+          sswAgriDesc: "Study materials and Sinhala–Japanese notes for the Specified Skilled Worker (SSW) Agriculture exam.",
+          openAgri: "Open SSW Agri",
+          sswAccDesc: "Complete Sinhala–Japanese textbook and exam notes for the SSW Accommodations & Hospitality sector.",
+          openAcc: "Open SSW Accommodations",
+          aboutTitle: "About Me",
+          aboutText: "I'm a creative professional from Sri Lanka specializing in 3D design, web development, and translation services. With expertise in Blender, web technologies, and multilingual communication, I bring ideas to life across multiple domains.",
+          statProjects: "Projects",
+          statLanguages: "Languages",
+          statSatisfaction: "Satisfaction",
+          featuredTitle: "Featured Work",
+          fw3dTitle: "3D Models",
+          fw3dDesc: "View and purchase my 3D models",
+          fwWebTitle: "Web Projects",
+          fwWebDesc: "SSW Agri, SSW Accommodations & More",
+          fwYtDesc: "Watch 3D tutorials & projects",
+          fwGhDesc: "Open Source Projects",
+          contactTitle: "Let's Connect",
+          contactSubtitle: "Feel free to reach out for collaborations or inquiries"
+        },
+        si: {
+          flag: "🇱🇰",
+          label: "SI",
+          navServices: "සේවාවන්",
+          navJapanese: "ජපන් ඉගෙනුම",
+          navWork: "වැඩකටයුතු",
+          navContact: "සම්බන්ධ වන්න",
+          heroBadge: "3D • වෙබ් • පරිවර්තන • ජපන් ඉගෙනුම",
+          greeting: "CgZoop වෙත සාදරයෙන් පිළිගනිමු",
+          heroText: "3D නිර්මාණ • වෙබ් සංවර්ධනය • පරිවර්තන සේවා",
+          viewWork: "සේවාවන් බලන්න",
+          btnJapanese: "Japanese Learning",
+          contactMe: "සම්බන්ධ වන්න",
+          servicesTitle: "මම කරන සේවාවන්",
+          service3d: "3D නිර්මාණ",
+          service3dDesc: "Blender, Substance Painter සහ අනෙකුත් නවීන මෙවලම් භාවිතයෙන් වෘත්තීය 3D ආකෘති නිර්මාණය, texturing සහ rendering සේවා.",
+          serviceWeb: "වෙබ් සංවර්ධනය",
+          serviceWebDesc: "HTML5, CSS3, JavaScript සහ React වැනි නවීන තාක්ෂණයන් භාවිතයෙන් පිරිසිදු, වේගවත් සහ ජංගම දුරකථන හිතකාමී වෙබ් අඩවි නිර්මාණය.",
+          serviceTranslate: "පරිවර්තන සේවා",
+          serviceTranslateDesc: "ඉංග්‍රීසි – සිංහල සහ ජපන් – සිංහල වෘත්තීය පරිවර්තන සේවා. Open source මෘදුකාංග, වෙබ් අඩවි සහ අධ්‍යයන ලේඛන නිවැරදිව හා පැහැදිලිව සිංහලට පරිවර්තනය කිරීම.",
+          jpBadge: "日本語学習 • SSW අධ්‍යයන සම්පත්",
+          jpTitle: "Japanese Learning (ජපන් ඉගෙනුම)",
+          jpSubtitle: "විශේෂිත කුසලතා (SSW) විභාග සඳහා නොමිලේ භාවිත කළ හැකි ජපන් – සිංහල අධ්‍යයන වෙබ් අඩවි.",
+          sswAgriDesc: "කෘෂිකර්ම (Agriculture) ක්ෂේත්‍රයේ SSW විභාගය සඳහා වන සිංහල – ජපන් අධ්‍යයන සටහන් සහ සම්පත්.",
+          openAgri: "SSW Agri විවෘත කරන්න",
+          sswAccDesc: "නවාතැන් සේවා (Accommodations) ක්ෂේත්‍රයේ SSW විභාගය සඳහා වන සම්පූර්ණ සිංහල – ජපන් පෙළපොත සහ සටහන්.",
+          openAcc: "SSW Accommodations විවෘත කරන්න",
+          aboutTitle: "මා ගැන",
+          aboutText: "මම ශ්‍රී ලංකාවේ 3D නිර්මාණ, වෙබ් සංවර්ධනය සහ පරිවර්තන ක්ෂේත්‍රයේ නිරත නිර්මාණශීලී වෘත්තිකයෙක්මි.",
+          statProjects: "ව්‍යාපෘති",
+          statLanguages: "භාෂා",
+          statSatisfaction: "තෘප්තිය",
+          featuredTitle: "ප්‍රධාන වැඩකටයුතු",
+          fw3dTitle: "3D Models",
+          fw3dDesc: "මගේ 3D ආකෘති බලන්න සහ මිලදී ගන්න",
+          fwWebTitle: "Web Projects",
+          fwWebDesc: "SSW Agri, SSW Accommodations සහ තවත් දේ",
+          fwYtDesc: "3D නිබන්ධන සහ ව්‍යාපෘති නරඹන්න",
+          fwGhDesc: "Open Source ව්‍යාපෘති",
+          contactTitle: "සම්බන්ධ වෙමු",
+          contactSubtitle: "ඕනෑම විමසීමක් හෝ සහයෝගීතාවයක් සඳහා සම්බන්ධ වන්න"
+        },
+        ja: {
+          flag: "🇯🇵",
+          label: "JA",
+          navServices: "サービス",
+          navJapanese: "日本語学習",
+          navWork: "制作実績",
+          navContact: "お問い合わせ",
+          heroBadge: "3D • Web • 翻訳 • 日本語学習",
+          greeting: "CgZoopへようこそ",
+          heroText: "3Dデザイン • Web開発 • 翻訳サービス",
+          viewWork: "サービスを見る",
+          btnJapanese: "日本語学習",
+          contactMe: "お問い合わせ",
+          servicesTitle: "提供サービス",
+          service3d: "3Dデザイン",
+          service3dDesc: "BlenderやSubstance Painterなどを使用し、ゲーム・映像・製品ビジュアライゼーション向けの高品質な3Dモデル制作・レンダリングを行います。",
+          serviceWeb: "Web開発",
+          serviceWebDesc: "HTML5、CSS3、JavaScript、Reactなどを用いて、クリーンで使いやすいレスポンシブなWebサイトやアプリを開発します。",
+          serviceTranslate: "翻訳",
+          serviceTranslateDesc: "英語→シンハラ語、日本語→シンハラ語の専門翻訳。オープンソースアプリやWebサイト、ドキュメントを正確かつ自然に翻訳します。",
+          jpBadge: "日本語学習 • 特定技能 (SSW) 教材",
+          jpTitle: "日本語学習 (Japanese Learning)",
+          jpSubtitle: "特定技能 (SSW) 試験向けの無料・日本語／シンハラ語学習サイト。",
+          sswAgriDesc: "特定技能1号・農業分野の試験対策ノートと学習リソース。",
+          openAgri: "SSW Agri を開く",
+          sswAccDesc: "特定技能1号・宿泊分野の日本語／シンハラ語テキストと試験対策資料。",
+          openAcc: "SSW Accommodations を開く",
+          aboutTitle: "自己紹介",
+          aboutText: "スリランカを拠点に、3Dデザイン・Web開発・多言語翻訳を手がけるクリエイターです。",
+          statProjects: "プロジェクト",
+          statLanguages: "言語",
+          statSatisfaction: "満足度",
+          featuredTitle: "主な実績",
+          fw3dTitle: "3Dモデル",
+          fw3dDesc: "3D作品の閲覧・購入",
+          fwWebTitle: "Webプロジェクト",
+          fwWebDesc: "SSW Agri・SSW Accommodations ほか",
+          fwYtDesc: "3Dチュートリアルと作品動画",
+          fwGhDesc: "オープンソースプロジェクト",
+          contactTitle: "お問い合わせ",
+          contactSubtitle: "お仕事やコラボレーションのご相談はこちらから"
+        }
+      };
+
+      // Language Switcher
+      const langToggle = document.getElementById('langToggle');
+      const langDropdown = document.getElementById('langDropdown');
+      const currentLangFlag = document.getElementById('currentLangFlag');
+      const currentLangLabel = document.getElementById('currentLangLabel');
+      const langOptions = document.querySelectorAll('.lang-option');
+
+      function applyLanguage(lang) {
+        const dict = translations[lang] || translations.en;
+        currentLangFlag.textContent = dict.flag;
+        currentLangLabel.textContent = dict.label;
+        document.documentElement.lang = lang;
+
+        document.querySelectorAll('[data-key]').forEach(el => {
+          const key = el.getAttribute('data-key');
+          if (dict[key]) {
+            el.textContent = dict[key];
+          }
+        });
+
+        langOptions.forEach(opt => {
+          opt.classList.toggle('active', opt.dataset.lang === lang);
+        });
+
+        try {
+          localStorage.setItem('cgzoop_lang', lang);
+        } catch (e) {}
+      }
+
+      langToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = langDropdown.classList.toggle('open');
+        langToggle.setAttribute('aria-expanded', String(isOpen));
+      });
+
+      document.addEventListener('click', () => {
+        langDropdown.classList.remove('open');
+        langToggle.setAttribute('aria-expanded', 'false');
+      });
+
+      langOptions.forEach(opt => {
+        opt.addEventListener('click', () => {
+          applyLanguage(opt.dataset.lang);
+          langDropdown.classList.remove('open');
+          langToggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // Dark / Light Mode Toggle
+      const toggleModeBtn = document.getElementById('toggleMode');
+      const iconMoon = document.getElementById('iconMoon');
+      const iconSun = document.getElementById('iconSun');
+
+      function applyTheme(isDark) {
+        document.body.classList.toggle('dark', isDark);
+        iconMoon.style.display = isDark ? 'none' : 'block';
+        iconSun.style.display = isDark ? 'block' : 'none';
+        try {
+          localStorage.setItem('cgzoop_theme', isDark ? 'dark' : 'light');
+        } catch (e) {}
+      }
+
+      let isDark = false;
+      try {
+        isDark = localStorage.getItem('cgzoop_theme') === 'dark';
+      } catch (e) {}
+      applyTheme(isDark);
+
+      toggleModeBtn.addEventListener('click', () => {
+        isDark = !isDark;
+        applyTheme(isDark);
+      });
+
+      // Collapsible Services
+      document.querySelectorAll('.service-card .service-header').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const card = btn.parentElement;
+          const active = card.classList.toggle('active');
+          btn.setAttribute('aria-expanded', String(active));
+        });
+      });
+
+      // Collapsible About
+      const aboutCard = document.getElementById('aboutCard');
+      const aboutToggleBtn = document.getElementById('aboutToggleBtn');
+      aboutToggleBtn.addEventListener('click', () => {
+        const open = aboutCard.classList.toggle('open');
+        aboutToggleBtn.setAttribute('aria-expanded', String(open));
+      });
+
+      // Saved Language & Dynamic Year
+      let savedLang = 'en';
+      try {
+        savedLang = localStorage.getItem('cgzoop_lang') || 'en';
+      } catch (e) {}
+      applyLanguage(savedLang);
+      document.getElementById('currentYear').textContent = String(new Date().getFullYear());
+    })();
+  </script>
 </body>
 </html>
