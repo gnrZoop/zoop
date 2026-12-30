@@ -2,54 +2,45 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>TV Bookmarks</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TV Launcher</title>
   <style>
     html, body {
       margin: 0;
       padding: 0;
-      width: 1920px;
-      height: 1080px;
-      overflow: hidden;
+      width: 100%;
+      height: 100%;
       background: #0d1117;
       color: #f0f6fc;
       font-family: Arial, Helvetica, sans-serif;
+      overflow: hidden;
     }
-    #stage {
-      width: 1920px;
-      height: 1080px;
-      padding: 48px 64px;
-      -webkit-box-sizing: border-box;
-      box-sizing: border-box;
+    .wrap {
+      width: 92%;
+      margin: 32px auto 0 auto;
     }
     h1 {
-      margin: 0 0 36px 0;
-      font-size: 46px;
+      margin: 0 0 18px 0;
+      font-size: 24px;
       font-weight: 700;
     }
-    .row {
-      width: 1792px;
-      height: 360px;
-      margin-bottom: 32px;
-      white-space: nowrap;
-      font-size: 0;
+    table.grid {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 14px;
+    }
+    td {
+      width: 50%;
+      padding: 0;
     }
     a.tile {
-      display: inline-block;
-      vertical-align: top;
-      width: 576px;
-      height: 360px;
-      margin-right: 32px;
-      padding: 44px;
+      display: block;
+      padding: 18px 20px;
       background: #161b22;
       color: #f0f6fc;
       text-decoration: none;
-      border: 4px solid #30363d;
-      border-radius: 18px;
-      -webkit-box-sizing: border-box;
-      box-sizing: border-box;
-    }
-    a.tile.last {
-      margin-right: 0;
+      border: 2px solid #30363d;
+      border-radius: 10px;
     }
     a.tile:focus, a.tile:hover {
       outline: none;
@@ -58,67 +49,49 @@
     }
     .title {
       display: block;
-      font-size: 40px;
+      font-size: 20px;
       font-weight: 700;
-      margin-bottom: 16px;
+      margin-bottom: 4px;
     }
     .sub {
       display: block;
-      font-size: 24px;
+      font-size: 13px;
       color: #8b949e;
+      word-break: break-all;
     }
   </style>
 </head>
 <body>
-  <div id="stage">
+  <div class="wrap">
     <h1>TV Bookmarks</h1>
-
-    <div class="row">
-      <a class="tile" href="https://www.youtube.com/tv" autofocus>
-        <span class="title">YouTube TV</span>
-        <span class="sub">youtube.com/tv</span>
-      </a>
-      <a class="tile" href="https://www.netflix.com">
-        <span class="title">Netflix</span>
-        <span class="sub">netflix.com</span>
-      </a>
-      <a class="tile last" href="https://mbasic.facebook.com">
-        <span class="title">Facebook Basic</span>
-        <span class="sub">mbasic.facebook.com</span>
-      </a>
-    </div>
-
-    <div class="row">
-      <a class="tile" href="https://m.facebook.com">
-        <span class="title">Facebook Mobile</span>
-        <span class="sub">m.facebook.com</span>
-      </a>
-      <a class="tile" href="https://x.com">
-        <span class="title">X / Twitter</span>
-        <span class="sub">x.com</span>
-      </a>
-      <a class="tile last" href="https://www.bbc.com/sinhala">
-        <span class="title">BBC News</span>
-        <span class="sub">bbc.com/sinhala</span>
-      </a>
-    </div>
+    <table class="grid">
+      <tr>
+        <td>
+          <a class="tile" href="https://gnrzoop.github.io/SSW-Accomodations-/" autofocus>
+            <span class="title">SSW Accommodations</span>
+            <span class="sub">gnrzoop.github.io/SSW-Accomodations-/</span>
+          </a>
+        </td>
+        <td>
+          <a class="tile" href="https://gnrzoop.github.io/SSW-Accomodations-/">
+            <span class="title">SSW Accommodations (Home)</span>
+            <span class="sub">GitHub Pages</span>
+          </a>
+        </td>
+      </tr>
+    </table>
   </div>
 
   <script>
     var tiles = document.getElementsByTagName("a");
-    var cols = 3;
-    if (tiles.length > 0) {
-      tiles[0].focus();
-    }
+    var cols = 2;
+    if (tiles.length > 0) tiles[0].focus();
     document.onkeydown = function (e) {
       e = e || window.event;
       var code = e.keyCode || e.which;
       var idx = 0;
       for (var i = 0; i < tiles.length; i++) {
-        if (document.activeElement === tiles[i]) {
-          idx = i;
-          break;
-        }
+        if (document.activeElement === tiles[i]) { idx = i; break; }
       }
       var next = idx;
       if (code === 39) next = (idx + 1) % tiles.length;
