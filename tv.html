@@ -1,107 +1,135 @@
 <!doctype html>
-<html lang="si">
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=1920, initial-scale=1.0">
-  <title>TV Launcher 1920x1080</title>
+  <title>TV Bookmarks</title>
   <style>
-    * { box-sizing: border-box; }
     html, body {
       margin: 0;
-      width: 100%;
-      height: 100%;
+      padding: 0;
+      width: 1920px;
+      height: 1080px;
       overflow: hidden;
-      background: #0b0f14;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: sans-serif;
+      background: #0d1117;
+      color: #f0f6fc;
+      font-family: Arial, Helvetica, sans-serif;
     }
     #stage {
       width: 1920px;
       height: 1080px;
-      padding: 64px 80px;
-      background: #101418;
-      color: #f2f5f8;
-      transform-origin: center center;
-      flex-shrink: 0;
+      padding: 48px 64px;
+      -webkit-box-sizing: border-box;
+      box-sizing: border-box;
     }
     h1 {
-      margin: 0 0 40px;
-      font-size: 52px;
-      line-height: 1.15;
+      margin: 0 0 36px 0;
+      font-size: 46px;
+      font-weight: 700;
     }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 32px;
+    .row {
+      width: 1792px;
+      height: 360px;
+      margin-bottom: 32px;
+      white-space: nowrap;
+      font-size: 0;
     }
     a.tile {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      height: 240px;
-      padding: 36px;
-      border-radius: 20px;
-      background: #1b222c;
-      color: #fff;
+      display: inline-block;
+      vertical-align: top;
+      width: 576px;
+      height: 360px;
+      margin-right: 32px;
+      padding: 44px;
+      background: #161b22;
+      color: #f0f6fc;
       text-decoration: none;
-      border: 5px solid transparent;
-      font-size: 38px;
-      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+      border: 4px solid #30363d;
+      border-radius: 18px;
+      -webkit-box-sizing: border-box;
+      box-sizing: border-box;
+    }
+    a.tile.last {
+      margin-right: 0;
     }
     a.tile:focus, a.tile:hover {
       outline: none;
-      border-color: #4ea8ff;
-      background: #243040;
-      transform: scale(1.03);
+      border-color: #58a6ff;
+      background: #1f2937;
     }
-    small {
-      margin-top: 14px;
-      color: #9fb0c2;
+    .title {
+      display: block;
+      font-size: 40px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .sub {
+      display: block;
       font-size: 24px;
+      color: #8b949e;
     }
   </style>
 </head>
 <body>
   <div id="stage">
-    <h1>මගේ TV Bookmarks</h1>
-    <div class="grid">
-      <a class="tile" href="https://www.youtube.com/tv" autofocus>YouTube TV<small>youtube.com/tv</small></a>
-      <a class="tile" href="https://www.netflix.com">Netflix<small>netflix.com</small></a>
-      <a class="tile" href="https://mbasic.facebook.com">Facebook (Basic)<small>mbasic.facebook.com</small></a>
-      <a class="tile" href="https://m.facebook.com">Facebook Mobile<small>m.facebook.com</small></a>
-      <a class="tile" href="https://x.com">X / Twitter<small>x.com</small></a>
-      <a class="tile" href="https://www.bbc.com/sinhala">BBC Sinhala<small>bbc.com/sinhala</small></a>
+    <h1>TV Bookmarks</h1>
+
+    <div class="row">
+      <a class="tile" href="https://www.youtube.com/tv" autofocus>
+        <span class="title">YouTube TV</span>
+        <span class="sub">youtube.com/tv</span>
+      </a>
+      <a class="tile" href="https://www.netflix.com">
+        <span class="title">Netflix</span>
+        <span class="sub">netflix.com</span>
+      </a>
+      <a class="tile last" href="https://mbasic.facebook.com">
+        <span class="title">Facebook Basic</span>
+        <span class="sub">mbasic.facebook.com</span>
+      </a>
+    </div>
+
+    <div class="row">
+      <a class="tile" href="https://m.facebook.com">
+        <span class="title">Facebook Mobile</span>
+        <span class="sub">m.facebook.com</span>
+      </a>
+      <a class="tile" href="https://x.com">
+        <span class="title">X / Twitter</span>
+        <span class="sub">x.com</span>
+      </a>
+      <a class="tile last" href="https://www.bbc.com/sinhala">
+        <span class="title">BBC News</span>
+        <span class="sub">bbc.com/sinhala</span>
+      </a>
     </div>
   </div>
 
   <script>
-    function fitStage() {
-      var stage = document.getElementById("stage");
-      var scale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
-      stage.style.transform = "scale(" + scale + ")";
-    }
-    fitStage();
-    window.addEventListener("resize", fitStage);
-
-    var tiles = Array.prototype.slice.call(document.querySelectorAll("a.tile"));
+    var tiles = document.getElementsByTagName("a");
     var cols = 3;
-    if (tiles[0]) tiles[0].focus();
-
-    document.addEventListener("keydown", function (e) {
-      var idx = tiles.indexOf(document.activeElement);
-      if (idx === -1) idx = 0;
+    if (tiles.length > 0) {
+      tiles[0].focus();
+    }
+    document.onkeydown = function (e) {
+      e = e || window.event;
+      var code = e.keyCode || e.which;
+      var idx = 0;
+      for (var i = 0; i < tiles.length; i++) {
+        if (document.activeElement === tiles[i]) {
+          idx = i;
+          break;
+        }
+      }
       var next = idx;
-      if (e.keyCode === 39) next = (idx + 1) % tiles.length;
-      else if (e.keyCode === 37) next = (idx - 1 + tiles.length) % tiles.length;
-      else if (e.keyCode === 40) next = (idx + cols) % tiles.length;
-      else if (e.keyCode === 38) next = (idx - cols + tiles.length) % tiles.length;
+      if (code === 39) next = (idx + 1) % tiles.length;
+      else if (code === 37) next = (idx - 1 + tiles.length) % tiles.length;
+      else if (code === 40) next = (idx + cols) % tiles.length;
+      else if (code === 38) next = (idx - cols + tiles.length) % tiles.length;
       if (next !== idx) {
-        e.preventDefault();
+        if (e.preventDefault) e.preventDefault();
         tiles[next].focus();
       }
-    });
+    };
   </script>
 </body>
 </html>
